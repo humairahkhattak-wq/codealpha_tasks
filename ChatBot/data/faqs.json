@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "category": "Account & Billing",
+    "question": "How do I reset my password?",
+    "answer": "Go to the login page and click 'Forgot Password'. Enter your registered email address and we'll send you a secure reset link. The link expires after 30 minutes. If you don't receive the email, check your spam folder or contact support.",
+    "keywords": ["password", "reset", "forgot", "login", "account", "email"]
+  },
+  {
+    "id": 2,
+    "category": "Account & Billing",
+    "question": "What pricing plans are available?",
+    "answer": "CloudSync Pro offers three plans: **Starter** ($9/mo) for individuals with 10 GB storage, **Professional** ($29/mo) for teams up to 10 users with 100 GB storage and priority support, and **Enterprise** (custom pricing) for unlimited users with dedicated infrastructure and 24/7 phone support. All plans include a 14-day free trial.",
+    "keywords": ["pricing", "plans", "cost", "subscription", "billing", "starter", "professional", "enterprise", "trial"]
+  },
+  {
+    "id": 3,
+    "category": "Account & Billing",
+    "question": "How do I cancel my subscription?",
+    "answer": "Navigate to **Settings → Billing → Manage Subscription** and click 'Cancel Plan'. Your access continues until the end of the current billing cycle. You can reactivate anytime without losing your data, which is retained for 90 days after cancellation.",
+    "keywords": ["cancel", "subscription", "unsubscribe", "stop", "billing", "plan"]
+  },
+  {
+    "id": 4,
+    "category": "Account & Billing",
+    "question": "How do I upgrade or downgrade my plan?",
+    "answer": "Go to **Settings → Billing → Change Plan**. When upgrading, you'll be charged a prorated amount for the remainder of the billing cycle. When downgrading, the new rate takes effect at the start of your next billing period. Feature access adjusts immediately upon upgrade.",
+    "keywords": ["upgrade", "downgrade", "change", "plan", "switch", "billing"]
+  },
+  {
+    "id": 5,
+    "category": "Security",
+    "question": "Is my data encrypted?",
+    "answer": "Yes. CloudSync Pro uses AES-256 encryption for data at rest and TLS 1.3 for data in transit. All backups are encrypted and stored in geographically redundant data centres. We also support customer-managed encryption keys (CMEK) on Enterprise plans.",
+    "keywords": ["encryption", "security", "data", "AES", "TLS", "privacy", "protection", "safe"]
+  },
+  {
+    "id": 6,
+    "category": "Security",
+    "question": "Do you support two-factor authentication?",
+    "answer": "Absolutely. We support TOTP-based two-factor authentication via apps like Google Authenticator and Authy, as well as hardware security keys (FIDO2/WebAuthn). Admins can enforce 2FA for all team members from the security settings panel.",
+    "keywords": ["two-factor", "2FA", "authentication", "MFA", "security", "TOTP", "authenticator"]
+  },
+  {
+    "id": 7,
+    "category": "Security",
+    "question": "Is CloudSync Pro GDPR compliant?",
+    "answer": "Yes. CloudSync Pro is fully GDPR compliant. We provide Data Processing Agreements (DPA), support data portability and the right to erasure, and our EU customers' data is stored exclusively in European data centres. We also comply with SOC 2 Type II and ISO 27001.",
+    "keywords": ["GDPR", "compliance", "privacy", "regulation", "data protection", "SOC", "ISO"]
+  },
+  {
+    "id": 8,
+    "category": "Integrations",
+    "question": "What third-party integrations are available?",
+    "answer": "CloudSync Pro integrates with 50+ tools including Slack, Microsoft Teams, Jira, GitHub, Google Workspace, Salesforce, Zapier, and Notion. Visit our **Integrations Marketplace** in-app to browse, install, and configure connectors with one click.",
+    "keywords": ["integrations", "third-party", "Slack", "Jira", "GitHub", "API", "connect", "Zapier"]
+  },
+  {
+    "id": 9,
+    "category": "Integrations",
+    "question": "Do you have a REST API?",
+    "answer": "Yes. Our RESTful API provides full programmatic access to all platform features. Documentation is available at docs.cloudsyncpro.com/api. We offer SDKs for Python, JavaScript, Go, and Java. API rate limits are 1,000 requests/minute on Professional and 10,000/minute on Enterprise.",
+    "keywords": ["API", "REST", "developer", "SDK", "programmatic", "documentation", "endpoint"]
+  },
+  {
+    "id": 10,
+    "category": "Integrations",
+    "question": "Can I use webhooks to receive real-time notifications?",
+    "answer": "Yes. Configure webhooks in **Settings → Developer → Webhooks**. You can subscribe to events like file uploads, user sign-ups, and permission changes. Webhooks support HMAC-SHA256 signature verification for security. Retry logic with exponential backoff is built in.",
+    "keywords": ["webhooks", "notifications", "real-time", "events", "callback", "developer"]
+  },
+  {
+    "id": 11,
+    "category": "Performance",
+    "question": "What is the uptime guarantee?",
+    "answer": "CloudSync Pro guarantees 99.95% uptime on Professional plans and 99.99% on Enterprise plans, backed by SLA credits. Our status page at status.cloudsyncpro.com provides real-time system health. Scheduled maintenance windows are communicated 72 hours in advance.",
+    "keywords": ["uptime", "SLA", "availability", "reliability", "downtime", "status", "guarantee"]
+  },
+  {
+    "id": 12,
+    "category": "Performance",
+    "question": "What is the maximum file upload size?",
+    "answer": "The maximum single file upload size is 5 GB on Starter, 25 GB on Professional, and 100 GB on Enterprise plans. For larger files, use our chunked upload API which supports resumable uploads. There is no limit on the total number of files.",
+    "keywords": ["upload", "file size", "limit", "maximum", "storage", "large files"]
+  },
+  {
+    "id": 13,
+    "category": "Performance",
+    "question": "How fast is the search functionality?",
+    "answer": "CloudSync Pro uses an Elasticsearch-powered full-text search engine that returns results in under 200 ms for most queries. Search works across file names, content, metadata, and tags. Advanced filters let you scope searches by date, type, owner, and folder.",
+    "keywords": ["search", "speed", "fast", "find", "query", "full-text", "Elasticsearch"]
+  },
+  {
+    "id": 14,
+    "category": "Support",
+    "question": "How do I contact customer support?",
+    "answer": "You can reach us via: **Live Chat** (available 24/7 on Professional and Enterprise), **Email** at support@cloudsyncpro.com (response within 4 hours), or **Phone** (Enterprise only, 24/7). Our Help Center at help.cloudsyncpro.com has 200+ articles and video tutorials.",
+    "keywords": ["support", "contact", "help", "customer service", "chat", "email", "phone"]
+  },
+  {
+    "id": 15,
+    "category": "Support",
+    "question": "Do you offer onboarding assistance?",
+    "answer": "Yes. All new Professional accounts get a complimentary 30-minute onboarding call. Enterprise customers receive a dedicated Customer Success Manager, custom training sessions, and a tailored onboarding program. Self-service onboarding guides are available for Starter plans.",
+    "keywords": ["onboarding", "training", "setup", "getting started", "assistance", "help"]
+  },
+  {
+    "id": 16,
+    "category": "Account & Billing",
+    "question": "What payment methods do you accept?",
+    "answer": "We accept Visa, Mastercard, American Express, and Discover credit/debit cards, as well as PayPal and bank transfers (ACH/SEPA). Enterprise customers can pay via purchase orders with NET-30 terms. All payments are processed securely through Stripe.",
+    "keywords": ["payment", "credit card", "PayPal", "billing", "invoice", "Stripe", "methods"]
+  },
+  {
+    "id": 17,
+    "category": "Performance",
+    "question": "Can I use CloudSync Pro offline?",
+    "answer": "Yes. Our desktop app supports offline mode — files marked for offline access are synced locally and any edits are automatically uploaded when your connection is restored. Conflict resolution handles simultaneous edits gracefully with version comparison.",
+    "keywords": ["offline", "desktop", "sync", "local", "no internet", "connection"]
+  },
+  {
+    "id": 18,
+    "category": "Security",
+    "question": "How do I set up Single Sign-On (SSO)?",
+    "answer": "SSO is available on Professional and Enterprise plans. Navigate to **Settings → Security → SSO Configuration**. We support SAML 2.0 and OpenID Connect (OIDC) with identity providers like Okta, Azure AD, Google Workspace, and OneLogin. Setup typically takes under 15 minutes.",
+    "keywords": ["SSO", "single sign-on", "SAML", "OIDC", "Okta", "Azure AD", "identity"]
+  }
+]

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudSync AI</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config for Modern Linear/Vercel Aesthetic -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        zinc: {
+                            950: '#09090b',
+                            900: '#18181b',
+                            800: '#27272a',
+                            700: '#3f3f46',
+                            600: '#52525b',
+                            500: '#71717a',
+                            400: '#a1a1aa',
+                            300: '#d4d4d8',
+                            200: '#e4e4e7',
+                            100: '#f4f4f5',
+                            50: '#fafafa',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/style.css">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans tracking-tight h-screen flex flex-col overflow-hidden selection:bg-violet-600/30">
+
+    <!-- Minimalist Floating Header -->
+    <header class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-zinc-950/80 border-b border-zinc-800/60 transition-all duration-300">
+        <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center shadow-sm">
+                    <i data-lucide="cloud" class="w-4 h-4 text-zinc-300"></i>
+                </div>
+                <h1 class="text-sm font-semibold text-zinc-200">CloudSync AI</h1>
+            </div>
+            
+            <!-- Live Status Pill -->
+            <div class="flex items-center gap-2 px-2.5 py-1 rounded-full bg-zinc-900/50 border border-zinc-800/80 shadow-sm">
+                <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse glow-emerald"></div>
+                <span class="text-[11px] font-medium text-zinc-400">AI Online</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conversational Canvas -->
+    <main class="flex-1 w-full overflow-y-auto custom-scrollbar pt-20 pb-44" id="chat-container">
+        
+        <div class="max-w-3xl mx-auto px-4 w-full relative">
+            
+            <!-- Hero Banner -->
+            <div id="hero-banner" class="mt-12 mb-16 flex flex-col items-center text-center transition-all duration-700">
+                <div class="w-16 h-16 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center mb-6 shadow-2xl shadow-zinc-900">
+                    <i data-lucide="sparkles" class="w-7 h-7 text-zinc-400"></i>
+                </div>
+                <h2 class="text-2xl font-semibold text-zinc-100 mb-2">How can I help you today?</h2>
+                <p class="text-sm text-zinc-500 max-w-md">I can answer questions about CloudSync's pricing, security, API integrations, and account management.</p>
+                
+                <!-- Floating Interactive Suggestion Pills -->
+                <div class="flex flex-wrap justify-center gap-2 mt-8">
+                    <button class="suggestion-btn" data-query="How do I reset my password?">
+                        <i data-lucide="key" class="w-3.5 h-3.5"></i> Reset Password
+                    </button>
+                    <button class="suggestion-btn" data-query="What pricing plans are available?">
+                        <i data-lucide="credit-card" class="w-3.5 h-3.5"></i> Pricing Plans
+                    </button>
+                    <button class="suggestion-btn" data-query="Is my data encrypted?">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Security
+                    </button>
+                    <button class="suggestion-btn" data-query="What third-party integrations are available?">
+                        <i data-lucide="blocks" class="w-3.5 h-3.5"></i> Integrations
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Stream -->
+            <div id="messages-wrapper" class="flex flex-col gap-6">
+                <!-- Messages injected here -->
+            </div>
+            
+            <!-- Minimalist Typing Indicator -->
+            <div id="typing-indicator" class="flex items-start gap-4 mt-6 hidden opacity-0 transition-opacity duration-300 msg-animate">
+                <div class="w-8 h-8 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center flex-shrink-0 mt-1">
+                    <i data-lucide="bot" class="w-4 h-4 text-zinc-400"></i>
+                </div>
+                <div class="flex items-center gap-1.5 h-10">
+                    <div class="w-1 h-1 rounded-full bg-zinc-500 animate-pulse"></div>
+                    <div class="w-1 h-1 rounded-full bg-zinc-500 animate-pulse delay-150"></div>
+                    <div class="w-1 h-1 rounded-full bg-zinc-500 animate-pulse delay-300"></div>
+                </div>
+            </div>
+
+            <div id="scroll-anchor" class="h-4"></div>
+        </div>
+    </main>
+
+    <!-- Floating Input Bar (Bottom Anchor) -->
+    <div class="fixed bottom-0 inset-x-0 pb-8 pt-4 bg-gradient-to-t from-zinc-950 via-zinc-950/90 to-transparent z-40 pointer-events-none">
+        <div class="max-w-3xl mx-auto px-4 w-full pointer-events-auto">
+            <form id="chat-form" class="relative group">
+                <div class="relative flex items-center bg-zinc-900/90 backdrop-blur-xl border border-zinc-700/60 rounded-2xl shadow-2xl shadow-indigo-500/5 transition-all duration-300 focus-within:border-zinc-600 focus-within:shadow-indigo-500/10 focus-within:bg-zinc-900">
+                    
+                    <button type="button" class="absolute left-4 text-zinc-500 hover:text-zinc-300 transition-colors" title="Voice Input (Coming Soon)">
+                        <i data-lucide="mic" class="w-5 h-5"></i>
+                    </button>
+
+                    <input type="text" id="chat-input" autocomplete="off" placeholder="Ask anything..." 
+                           class="w-full bg-transparent border-none py-4 pl-12 pr-28 text-sm text-zinc-100 focus:outline-none focus:ring-0 placeholder:text-zinc-600 font-medium">
+                    
+                    <div class="absolute right-3 flex items-center gap-2">
+                        <!-- Key Hint Badge -->
+                        <div class="hidden sm:flex items-center px-2 py-1 rounded bg-zinc-800/80 border border-zinc-700 text-[10px] text-zinc-400 font-semibold uppercase tracking-wider select-none">
+                            Enter ↵
+                        </div>
+                        
+                        <button type="submit" id="send-btn" disabled class="w-8 h-8 rounded-xl bg-zinc-100 hover:bg-white text-zinc-900 flex items-center justify-center transition-all duration-200 disabled:opacity-30 disabled:bg-zinc-800 disabled:text-zinc-500 disabled:cursor-not-allowed hover:scale-105 active:scale-95 shadow-sm">
+                            <i data-lucide="arrow-up" class="w-4 h-4 stroke-[3]"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="text-center mt-3">
+                    <p class="text-[10px] text-zinc-600 font-medium tracking-wide">AI can make mistakes. Verify critical information.</p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Templates -->
+    <template id="tpl-user-msg">
+        <div class="flex justify-end msg-animate">
+            <div class="max-w-[75%]">
+                <div class="bg-gradient-to-br from-violet-600 to-indigo-600 text-white px-4 py-3 rounded-2xl rounded-tr-sm shadow-sm shadow-indigo-900/20 text-[14px] font-medium leading-relaxed break-words">
+                    <!-- content -->
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-bot-msg">
+        <div class="flex items-start gap-4 msg-animate w-full">
+            <div class="w-8 h-8 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-sm">
+                <i data-lucide="bot" class="w-4 h-4 text-zinc-300"></i>
+            </div>
+            <div class="flex-1 w-[calc(100%-3rem)]">
+                <!-- Bot content injected here -->
+            </div>
+        </div>
+    </template>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>
